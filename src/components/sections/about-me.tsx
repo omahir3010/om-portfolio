@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import OmCoverPicture from '/public/images/logos/om-pic.jpg';
+import OmCoverPicture from '/public/images/logos/om-back-pic.jpg';
 import Tag from '@/components/data-display/tag';
 import Container from '@/components/layout/container';
 import Typography from '@/components/general/typography';
@@ -35,16 +35,15 @@ const AboutMeSection = () => {
             Curious about me? Here you have it:
           </Typography>
           <Typography>
-          I am Om, a skilled professional with a diverse set of technical capabilities. With proficiency in VueJs, Vanilla Js, NodeJs, and AWS, I bring two years of valuable experience to the table. My expertise lies in the dynamic intersection of web development and DevOps, where I excel in crafting web applications with a keen eye for detail, utilizing both plain and Tailwind CSS for visually appealing user interfaces.
+            I&apos;m a AI Cloud Full-Stack Engineer with 3.6+ years of experience building intelligent, cloud-native systems. My passion lies in creating autonomous agent architectures and leveraging AI to solve complex business problems through innovative cloud solutions.
           </Typography>
           <Typography>
-          Throughout my career, I have actively worked with various AWS services, showcasing my comprehensive understanding of cloud architecture. From AWS CloudFront and AWS API Gateway to AWS DynamoDB, AWS CodeBuild, and AWS CodePipeline, I leverage these tools to seamlessly blend front-end development with server-side technologies. My versatility extends to Vue3, Tailwind CSS, JavaScript, AWS Cognito, OKTA, and serverless architecture, allowing me to tackle diverse challenges in the tech landscape.
+          At Cisco and Biz2X, I&apos;ve pioneered the implementation of AI-powered services on AWS, developing intelligent systems that process and analyze data at scale. I specialize in designing serverless architectures that integrate machine learning models, creating responsive systems that adapt to user needs while maintaining enterprise-grade security and compliance.
           </Typography>
           <Typography>
-          A highlight of my achievements includes leveraging AWS Lambda for multiple purposes, serving as an authorizer and adeptly generating signed URLs. My familiarity with the AWS-SDK underscores my proficiency in seamlessly integrating AWS services into applications. With a two-year track record of success, I am poised to contribute my skills to innovative projects in web development, DevOps, and AWS integration.
-            
+          My recent work focuses on autonomous cloud agents that can self-heal infrastructure, optimize resource allocation, and provide predictive analytics. I&apos;m particularly excited about the intersection of Large Language Models with cloud infrastructure, where I&apos;ve developed systems that use natural language processing to simplify cloud operations and enhance developer productivity.
           </Typography>
-          <Typography>Finally, some quick bits about me.</Typography>
+          <Typography>Here are my professional certifications that validate my expertise:</Typography>
           <div className="flex flex-col gap-2 md:flex-row md:gap-6">
             <ul className="flex list-inside list-disc flex-col gap-2">
             <Typography component="li" className='font-semibold'>
@@ -53,8 +52,12 @@ const AboutMeSection = () => {
               <Typography component="li" className='font-semibold'>AWS Certified Cloud Practitioner Certified
               </Typography>
               <Typography component="li" className='font-semibold'>
+              AWS Certified AI Practitioner Certified
+              </Typography>
+              <Typography component="li" className='font-semibold'>
               AWS Certified Solutions Architect - Associate Certified
               </Typography>
+             
               <Typography component="li" className='font-semibold'>
               AZ-900: Microsoft Azure Certified
               </Typography>

@@ -9,20 +9,24 @@ import Footer from '@/components/layout/footer';
 
 const inter = Inter({ subsets: ['latin'] });
 
-const title = 'Om Ahir | Full Stack Developer From Pune, India.';
+const title = 'Om Ahir | Full Stack DevOps Engineer From Pune, India';
 const description =
-  'A self-proclaimed designer who specializes in full stack development (Vue.js & Node.js), from Pune, India.';
-const url = 'https://omahir.dev';
+  'Full Stack DevOps Engineer with 2+ years of experience specializing in Vue.js, Node.js, AWS, and Terraform. Expert in cloud-native applications and infrastructure automation.';
+const url = 'https://omahir.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title,
   description,
   keywords: [
-    'Frontend Developer',
-    'Full Stack Developer',
-    'React Developer',
-    'Next.js Developer',
+    'Full Stack DevOps Engineer',
+    'Vue.js Developer',
+    'AWS Cloud Engineer',
+    'Terraform Developer',
+    'Node.js Developer',
+    'DevOps Engineer',
+    'Cloud Architecture',
+    'Serverless Applications',
   ],
   creator: 'Om Ahir',
   themeColor: [
@@ -37,7 +41,7 @@ export const metadata: Metadata = {
     siteName: title,
     images: [
       {
-        url: '/images/open-graph-sagar.png',
+        url: '/images/open-graph-om.png',
       },
     ],
   },
@@ -45,8 +49,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    creator: '@shahsagarm',
-    images: '/images/open-graph-sagar.png',
+    creator: '@om_ahirr',
+    images: '/images/open-graph-om.png',
   },
   icons: {
     icon: '/favicon.ico',
@@ -81,7 +85,7 @@ export default function RootLayout({
           </Script>
         </head>
       ) : null}
-      <body className={`${inter.className} bg-gray text-gray-600 antialiased`}>
+      <body className={`${inter.className} text-gray-600 antialiased`}>
         <Providers>
           <Header />
           <main className="flex min-h-screen w-full flex-col">{children}</main>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Copy, Mail, Phone } from 'lucide-react';
+import { Copy, Mail, Phone, Download } from 'lucide-react';
 // import Link from 'next/link';
 
 import SocialIcons from '@/components/data-display/social-icons';
@@ -12,7 +12,7 @@ import Container from '@/components/layout/container';
 import useWindowSize from '@/hooks/use-window-size';
 import { copyTextToClipboard } from '@/lib/utils';
 
-let email = 'omahir2000@gmail.com';
+let email = 'omahir3010@gmail.com';
 let phone = '+91 7218510795';
 
 type CopyValue = 'email' | 'phone';
@@ -45,7 +45,7 @@ const ContactSection = () => {
     <Container id="contact">
       <div className="flex flex-col items-center gap-4">
         <div className="self-center">
-          <Tag label="Get in touch" />
+          {/* <Tag label="Get in touch" /> */}
         </div>
         <Typography variant="subtitle" className="max-w-xl text-center">
           What’s next? Feel free to reach out to me if you are looking for a
@@ -84,6 +84,18 @@ const ContactSection = () => {
             </IconButton>
           </div>
         </div>
+        
+        <div className="flex flex-col items-center gap-4">
+          <a
+            href="/Om_Ahir_Cloud_Engineer_3.6.pdf"
+            download="Om_Ahir_Cloud_Engineer_3.6.pdf"
+            className="flex items-center gap-2 rounded-lg bg-gray-900 px-6 py-3 text-white transition-colors hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-200"
+          >
+            <Download className="h-5 w-5" />
+            <Typography className="font-medium">Download Resume</Typography>
+          </a>
+        </div>
+
         <div className="flex flex-col items-center gap-2">
           <Typography className="text-center">
             You may also find me on these platforms!

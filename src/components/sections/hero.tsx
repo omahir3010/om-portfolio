@@ -1,21 +1,21 @@
 import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 
-import OmHeadShot from '/public/images/logos/om-front-pic.jpg';
+import OmHeadShot from '/public/images/logos/om-front-pic-1.png';
 import SocialIcons from '@/components/data-display/social-icons';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
 const HeroSection = () => {
-  
+
   return (
     <Container id="hero">
       <div className="flex flex-col gap-12 md:flex-row">
         {/* Image */}
         <div className="flex items-center justify-center md:order-last md:flex-grow md:justify-end">
           <div className="relative h-[300px] w-[280px] md:h-[360px] md:w-[320px]">
-            
+
             <Image
-            unoptimized={true}
+              unoptimized={true}
               src={OmHeadShot}
               alt="Headshot of Om"
               className="absolute z-10 h-[280px] w-[240px] border-8 border-gray max-md:left-5 md:left-0 md:top-0 md:h-[320px] md:w-[280px]"
@@ -33,17 +33,21 @@ const HeroSection = () => {
               <span className="inline-block animate-waving-hand">👋</span>
             </Typography>
             <Typography>
-              Hello, I&apos;m Om, a Full Stack DevOps Engineer with 2 years of experience in the dynamic intersection of web development and DevOps.
-               Proficient in ( <span className=" font-semibold">VueJs+Vanilla Javascript+NodeJs+AWS</span> ) I specialize in creating captivating and efficient web applications.
-               My expertise extends to crafting seamless user interfaces using plain and Tailwind CSS.
-                With a commitment to enhancing development processes, I bring a passion for DevOps practices and workflow optimization to every project. 
-                Excited to contribute my skills and drive for innovation to new endeavors in the ever-evolving landscape of technology.
+              AI Cloud Full-Stack Engineer with <span className="font-semibold">3.6+ years of experience</span> building secure, scalable applications at the intersection of full-stack development and cloud infrastructure.
+              Proven expertise in <span className="font-semibold">AWS, Terraform, Serverless architecture, CI/CD automation, DevOps, AI and Development. </span> 
+              Successfully delivered cloud-native solutions across enterprise platforms at <span className="font-semibold">Cisco and Biz2X</span>.
+              Recognized for deploying AI-driven services, leading cloud migrations, and creating impactful digital learning tools.
+              Active contributor through personal cloud projects and technical blogging at <span className="font-semibold">blog.omahir.com</span>.
             </Typography>
           </div>
-          <div>
-          <Typography className='text-[19px] font-medium'> Visit <a href="https://blog.omahir.com" target="_blank" className=' text-indigo-500 hover:underline'> My Blogs </a> to learn DevOps, AWS, and Vue.js. </Typography>
-
+          <div className="flex flex-wrap gap-2">
+            <a href="https://blog.omahir.com" target="_blank" rel="noopener noreferrer">
+              <div className="flex items-center rounded-full bg-gray-200 px-4 py-1.5 text-sm font-medium transition-all duration-300 hover:bg-gray-300 hover:shadow-md hover:scale-105 hover:text-gray-800 active:scale-95">
+                <span>Visit My Blogs</span>
+              </div>
+            </a>
           </div>
+      
           <div className="flex flex-col gap-2">
             <div className="flex gap-2">
               <MapPin className="stroke-gray-600" />
