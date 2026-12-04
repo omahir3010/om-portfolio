@@ -5,15 +5,15 @@ import { Copy, Mail, Phone, Download } from 'lucide-react';
 // import Link from 'next/link';
 
 import SocialIcons from '@/components/data-display/social-icons';
-import Tag from '@/components/data-display/tag';
+import SectionHeading from '@/components/layout/section-heading';
 import IconButton from '@/components/general/icon-button';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
 import useWindowSize from '@/hooks/use-window-size';
 import { copyTextToClipboard } from '@/lib/utils';
+import { PROFILE } from '@/lib/data';
 
-let email = 'omahir3010@gmail.com';
-let phone = '+91 7218510795';
+const { email, phone, resume } = PROFILE;
 
 type CopyValue = 'email' | 'phone';
 
@@ -43,22 +43,18 @@ const ContactSection = () => {
 
   return (
     <Container id="contact">
-      <div className="flex flex-col items-center gap-4">
-        <div className="self-center">
-          {/* <Tag label="Get in touch" /> */}
-        </div>
-        <Typography variant="subtitle" className="max-w-xl text-center">
-          What’s next? Feel free to reach out to me if you are looking for a
-          developer, have a query, or simply want to connect.
-        </Typography>
-      </div>
+      <SectionHeading
+        label="Get in touch"
+        title="What’s next?"
+        description="Reach out if you are hiring a cloud or AI engineer, have a question, or simply want to connect."
+      />
 
       <div className="flex flex-col items-center gap-6 md:gap-12">
         <div className="flex flex-col items-center md:gap-4">
           <div className="flex items-center gap-4 md:gap-5">
             <Mail className="h-6 w-6 md:h-8 md:w-8" />
             {/* <Link href={`mailto:${email}`}> */}
-            <Typography variant="h2">{email}</Typography>
+            <Typography variant="h2" className="break-all md:text-3xl">{email}</Typography>
             {/* </Link> */}
             <IconButton
               size={width && width < 768 ? 'md' : 'lg'}
@@ -72,7 +68,7 @@ const ContactSection = () => {
           <div className="flex items-center gap-4 md:gap-5">
             <Phone className="h-6 w-6 md:h-8 md:w-8" />
             {/* <Link href={`tel:${phone.replace(' ', '')}`}> */}
-            <Typography variant="h2">{phone}</Typography>
+            <Typography variant="h2" className="md:text-3xl">{phone}</Typography>
             {/* </Link> */}
             <IconButton
               size={width && width < 768 ? 'md' : 'lg'}
@@ -87,12 +83,12 @@ const ContactSection = () => {
         
         <div className="flex flex-col items-center gap-4">
           <a
-            href="/Om_Ahir_Cloud_Engineer_3.6.pdf"
-            download="Om_Ahir_Cloud_Engineer_3.6.pdf"
-            className="flex items-center gap-2 rounded-lg bg-gray-900 px-6 py-3 text-white transition-colors hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-200"
+            href={resume}
+            download
+            className="flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-white transition-colors hover:bg-indigo-500"
           >
             <Download className="h-5 w-5" />
-            <Typography className="font-medium">Download Resume</Typography>
+            <span className="font-medium">Download Resume</span>
           </a>
         </div>
 

@@ -1,398 +1,347 @@
-import { Github, Twitter, Linkedin } from 'lucide-react';
+import {
+  BrainCircuit,
+  Cloud,
+  Code2,
+  Github,
+  Instagram,
+  Linkedin,
+  Network,
+  Twitter,
+  Workflow,
+} from 'lucide-react';
 
-import LogoJavascript from '/public/images/logos/icon-javascript.svg';
-import LogoTypescript from '/public/images/logos/icon-typescript.svg';
-import LogoVue from '/public/images/logos/icon-vuejs.svg';
-import LogoReact from '/public/images/logos/icon-react.svg';
-import LogoNextjs from '/public/images/logos/icon-nextjs.svg';
-import LogoJenkins from '/public/images/logos/icon-jenkins.svg';
-import LogoNodejs from '/public/images/logos/icon-nodejs.svg';
-import LogoExpress from '/public/images/logos/icon-express.svg';
-import LogoExpressLight from '/public/images/logos/icon-express-light.svg';
-import LogoCursorDark from '/public/images/logos/icon-cursor-dark.svg'
-import LogoCursorLight from '/public/images/logos/icon-cursor-light.svg'
-import LogoBedrockAWSLIght from '/public/images/logos/bedrock-light.svg'
-import LogoBedrockAWSDark from '/public/images/logos/bedrock-dark.svg'
-import LogoKubernetes from '/public/images/logos/icon-kube.svg';
-import LogoMongoDB from '/public/images/logos/icon-mongodb.svg';
-import LogoSass from '/public/images/logos/icon-sass.svg';
-import LogoTailwindcss from '/public/images/logos/icon-tailwindcss.svg';
-import LogoDyanamoDB from '/public/images/logos/icon-dynamodb.svg';
-import LogoAWS from '/public/images/logos/icon-aws.svg';
-import LogoAWSLight from '/public/images/logos/icon-aws-light.svg';
-import LogoStorybook from '/public/images/logos/icon-storybook.svg';
-import LogoGit from '/public/images/logos/icon-git.svg';
+import LogoAllvue from '/public/images/logos/logo-allvue.png';
 import LogoPersistent from '/public/images/logos/logo-persistent.svg';
 import LogoPersistentLight from '/public/images/logos/logo-persistent-light.svg';
-import LogoTerraformLight from '/public/images/logos/icon-terraform-light.svg';
-import LogoTerraformDark from '/public/images/logos/icon-terraform-dark.svg';
-import LogoBiz2x from '/public/images/logos/b2c-logo.svg'
-import LogoBiz2xLight from '/public/images/logos/b2c-logo-light.svg'
+import LogoBiz2x from '/public/images/logos/b2c-logo.svg';
+import LogoBiz2xLight from '/public/images/logos/b2c-logo-light.svg';
 import EST from '/public/images/logos/cisco-est.png';
 import U from '/public/images/logos/cisco-u.png';
 import LogoDreamora from '/public/images/logos/dreamora-logo.png';
 import LogoBlog from '/public/images/logos/blogs-logo.png';
 
-
-
 import {
   ExperienceDetails,
   ProjectDetails,
-  TechDetails,
+  SkillGroup,
   TestimonialDetails,
 } from '@/lib/types';
+
+export const PROFILE = {
+  role: 'Cloud & AI Engineer',
+  currentTitle: 'Software Engineer III',
+  currentCompany: 'Allvue Systems',
+  location: 'Pune, India',
+  experience: '4.5+ years',
+  email: 'omahir2000@gmail.com',
+  phone: '+91 7218510795',
+  resume: '/Om_Ahir_Cloud_AI_Engineer.pdf',
+};
 
 export const EXTERNAL_LINKS = {
   GITHUB: 'https://github.com/omahir3010',
   GITHUB_REPO: 'https://github.com/omahir3010/om-portfolio',
   TWITTER: 'https://twitter.com/om_ahirr',
   FIGMA: '',
-  INSTAGRAM: '',
+  INSTAGRAM: 'https://www.instagram.com/om_ahirr/',
   FIGMA_FILE: '',
 };
 
 export const NAV_LINKS = [
-  {
-    label: 'About',
-    href: '#about',
-  },
-  {
-    label: 'Experience',
-    href: '#work',
-  },
-  {
-    label: 'Certifications',
-    href: '#certifications',
-  },
-  {
-    label: 'Projects',
-    href: '#work',
-  },
-  {
-    label: 'Contact',
-    href: '#contact',
-  },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#work' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export const SOCIAL_LINKS = [
-  {
-    icon: Github,
-    url: 'https://github.com/omahir3010/',
-  },
-  {
-    icon: Twitter,
-    url: 'https://twitter.com/om_ahirr',
-  },
-  {
-    icon: Linkedin,
-    url: 'https://www.linkedin.com/in/om-ahir-324618218/',
-  }
-
+  { label: 'GitHub', icon: Github, url: 'https://github.com/omahir3010/' },
+  { label: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/om-ahir-324618218/' },
+  { label: 'Twitter', icon: Twitter, url: EXTERNAL_LINKS.TWITTER },
+  { label: 'Instagram', icon: Instagram, url: EXTERNAL_LINKS.INSTAGRAM },
 ];
 
-export const TECHNOLOGIES: TechDetails[] = [
-  {
-    label: 'Javascript',
-    logo: LogoJavascript,
-    url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
-  },
-  {
-    label: 'Typescript',
-    logo: LogoTypescript,
-    url: 'https://www.typescriptlang.org/',
-  },
-  {
-    label: 'Vue.js/Vue3',
-    logo: LogoVue,
-    url: 'https://vuejs.org/',
-  },
-  {
-    label: 'React',
-    logo: LogoReact,
-    url: 'https://reactjs.org/',
-  },
-  {
-    label: 'Cursor',
-    logo: LogoCursorDark,
-    darkModeLogo: LogoCursorLight,
-    url: 'https://cursor.sh/',
-  },
-  {
-    label: 'AWS Bedrock',
-    logo: LogoBedrockAWSDark,
-    darkModeLogo: LogoBedrockAWSLIght,
-    url: 'https://cursor.sh/',
-  },
-  {
-    label: 'AWS',
-    logo: LogoAWS,
-    darkModeLogo: LogoAWSLight,
-    url: 'https://aws.amazon.com/',
-  },
-  {
-    label: 'Node.js',
-    logo: LogoNodejs,
-    url: 'https://nodejs.org/en',
-  },
-  {
-    label: 'Next.js',
-    logo: LogoNextjs,
-    url: 'https://nextjs.org/',
-  },
-
-  {
-    label: 'Express.js',
-    logo: LogoExpress,
-    darkModeLogo: LogoExpressLight,
-    url: 'https://expressjs.com/',
-  },
-  {
-    label: 'AWS DynamoDB',
-    logo: LogoDyanamoDB,
-    url: 'https://aws.amazon.com/dynamodb/',
-  },
-  {
-    label: 'MongoDB',
-    logo: LogoMongoDB,
-    url: 'https://www.mongodb.com/',
-  },
-  {
-    label: 'Sass/Scss',
-    logo: LogoSass,
-    url: 'https://sass-lang.com/',
-  },
-  {
-    label: 'Tailwindcss',
-    logo: LogoTailwindcss,
-    url: 'https://tailwindcss.com/',
-  },
-  {
-    label: 'Storybook',
-    logo: LogoStorybook,
-    url: 'https://storybook.js.org/',
-  },
-  {
-    label: 'Git',
-    logo: LogoGit,
-    url: 'https://git-scm.com/',
-  },
-  {
-    label: 'Jenkins',
-    logo: LogoJenkins,
-    url: 'https://www.jenkins.io/',
-  },
-  {
-    label: 'Kubernetes',
-    logo: LogoKubernetes,
-    url: 'https://kubernetes.io/',
-  },
-  {
-    label: 'Terraform',
-    logo: LogoTerraformLight,
-    darkModeLogo: LogoTerraformDark,
-    url: 'https://www.terraform.io/',
-  }
+export const FOCUS_AREAS = [
+  { icon: Code2, title: 'Software Development', text: 'Python, Node.js, TypeScript, Vue' },
+  { icon: Cloud, title: 'Cloud', text: 'AWS serverless and containers' },
+  { icon: BrainCircuit, title: 'Applied AI', text: 'Bedrock, SageMaker, RAG, agents' },
+  { icon: Workflow, title: 'DevOps', text: 'Terraform and CI/CD' },
 ];
 
+export const HIGHLIGHTS = [
+  { icon: BrainCircuit, title: 'Generative AI', text: 'Bedrock, RAG, agentic workflows and human-in-the-loop review.' },
+  { icon: Cloud, title: 'AWS Serverless', text: 'Event-driven services with Lambda, Step Functions and EventBridge.' },
+  { icon: Workflow, title: 'DevOps & IaC', text: 'Terraform, Azure DevOps, GitHub Actions and AWS CI/CD.' },
+  { icon: Code2, title: 'Full Stack', text: 'Python, Node.js, TypeScript and Vue 3, from API to interface.' },
+];
+
+export const SKILLS: SkillGroup[] = [
+  {
+    category: 'AI & ML',
+    icon: BrainCircuit,
+    summary: 'Intelligent document processing, retrieval and agent workflows that balance accuracy, cost and latency.',
+    sets: [
+      { title: 'AWS AI', skills: ['Amazon Bedrock', 'Bedrock Data Automation', 'SageMaker', 'Textract', 'Amazon Q Business'] },
+      { title: 'Techniques', skills: ['RAG', 'AI Agents', 'LLM Orchestration', 'Vector Search', 'MLOps', 'IDP & OCR', 'Human-in-the-loop'] },
+      { title: 'Ecosystem', skills: ['OpenSearch', 'S3 Vectors', 'MCP', 'OpenAI API', 'Google Gemini'] },
+    ],
+  },
+  {
+    category: 'AWS Cloud',
+    icon: Cloud,
+    summary: 'Serverless and container workloads on AWS, from networking and identity to delivery and monitoring.',
+    sets: [
+      { title: 'Compute', skills: ['Lambda', 'ECS / Fargate', 'EKS', 'EC2'] },
+      { title: 'Integration', skills: ['Step Functions', 'EventBridge', 'API Gateway', 'SQS', 'SNS', 'SES'] },
+      { title: 'Data & storage', skills: ['S3', 'DynamoDB', 'RDS', 'EFS', 'EBS', 'DMS', 'DataSync'] },
+      { title: 'Network & security', skills: ['VPC', 'IAM', 'Cognito', 'ALB', 'CloudFront', 'ACM', 'Route 53', 'CloudWatch'] },
+    ],
+  },
+  {
+    category: 'DevOps',
+    icon: Workflow,
+    summary: 'Infrastructure as code and automated delivery.',
+    sets: [
+      { title: 'Infrastructure', skills: ['Terraform', 'Docker', 'Kubernetes'] },
+      { title: 'CI/CD', skills: ['Azure DevOps', 'GitHub Actions', 'CircleCI', 'Jenkins', 'CodePipeline', 'CodeBuild', 'CodeDeploy'] },
+      { title: 'Source control', skills: ['Git', 'GitHub', 'GitLab'] },
+    ],
+  },
+  {
+    category: 'Architecture',
+    icon: Network,
+    summary: 'Designing services that are decoupled, secure and safe to retry.',
+    sets: [
+      { title: 'Patterns', skills: ['Serverless', 'Event-driven Design', 'Microservices', 'REST APIs', 'Idempotent Processing'] },
+      { title: 'Integration', skills: ['Kong API Gateway', 'Confluent Kafka', 'OAuth 2.0', 'Okta'] },
+    ],
+  },
+  {
+    category: 'Development',
+    icon: Code2,
+    summary: 'Full-stack applications, from APIs to accessible interfaces.',
+    sets: [
+      { title: 'Backend', skills: ['Python', 'Node.js', 'Express.js', 'MongoDB', 'MySQL'] },
+      { title: 'Frontend', skills: ['TypeScript', 'JavaScript', 'Vue 3', 'AngularJS', 'Tailwind CSS', 'Bootstrap', 'PrimeVue'] },
+      { title: 'Design', skills: ['Storybook', 'Figma'] },
+    ],
+  },
+];
+
+// Note: months are zero-based (0 = January).
 export const EXPERIENCES: ExperienceDetails[] = [
   {
-    logo: LogoBiz2x, // You may want to add a biz2data logo later
-    darkModeLogo: LogoBiz2xLight,
-    logoAlt: 'biz2data',
-    position: 'Software Engineer',
-    startDate: new Date(2024, 12), // Adjust dates as needed
+    company: 'Allvue Systems',
+    logo: LogoAllvue,
+    logoIsMark: true,
+    position: 'Software Engineer III',
+    startDate: new Date(2025, 11),
     currentlyWorkHere: true,
-    summary: [
-      'Built an Agentic AI lending CRM Application with comprehensive user journey management.',
-      'Developed AI-driven lending platform serving three distinct user types: Anchor, Buyer, and Seller.',
-      'Integrated third-party APIs for GST verification and implemented automated offer generation features.'
+    projects: [
+      {
+        name: 'DIAL / DocIQ - Ingestion & Orchestration',
+        summary: 'Enterprise document ingestion and classification platform for 28+ financial document types and subtypes, such as loan notices, bank statements and credit agreements.',
+        description: [
+          'Designed email and REST ingestion with event-driven orchestration (SES → S3 → EventBridge → Step Functions), with Lambda stages for MIME and security checks, format validation and attachment scanning.',
+          'Ensured idempotent, duplicate-safe processing using idempotency keys and document hashing in DynamoDB.',
+          'Secured API ingestion through Kong on ECS/Fargate and Cognito.',
+          'Provisioned AWS infrastructure with Terraform and automated production deployments with Azure DevOps CI/CD.',
+        ],
+        technologies: ['SES', 'S3', 'EventBridge', 'Step Functions', 'Lambda', 'DynamoDB', 'Kong', 'ECS/Fargate', 'Cognito', 'Terraform', 'Azure DevOps'],
+      },
+      {
+        name: 'Agentic Classification & MLOps',
+        summary: 'A cost-aware cascade that escalates only when confidence is low, to limit LLM cost and latency.',
+        description: [
+          'Built the cascade: SageMaker XGBoost (≥0.90 confidence) → vector similarity search (Titan embeddings, S3 Vectors, OpenSearch) → RAG-style reasoning with Claude Haiku, then Claude Sonnet → human review.',
+          'Built an MLOps feedback loop: confirmed documents are embedded into an S3 Vectors exemplar index.',
+          'A Step Functions workflow (every 500-1000 documents or 6 hours) retrains XGBoost on SageMaker and releases a new model version, designed to reduce LLM and human-review fallbacks over time.',
+        ],
+        technologies: ['SageMaker', 'XGBoost', 'Amazon Bedrock', 'Titan Embeddings', 'S3 Vectors', 'OpenSearch', 'Claude'],
+      },
+      {
+        name: 'Extraction, Schema Mapping & Delivery',
+        summary: 'Turning classified documents into tenant and bank-specific data.',
+        description: [
+          'Built document type and subtype identification with dynamic workflow routing.',
+          'Integrated Bedrock Data Automation, external OCR vendors (webhook and polling) and Amazon Textract, escalating low-confidence results to Textract Custom Queries (adapters) and product-team review.',
+          'Used Amazon Bedrock to map raw extraction into tenant and bank-specific schemas.',
+          'Developed Python services for vendor callbacks, validation, metadata processing, Kong-secured APIs and S3 storage.',
+          'Delivered results to banks and product teams via Confluent Kafka, with status tracking in DynamoDB.',
+        ],
+        technologies: ['Python', 'Bedrock Data Automation', 'Textract', 'Amazon Bedrock', 'Confluent Kafka', 'DynamoDB'],
+      },
     ],
-    projectdata: [
-      {
-        name: 'Agentic AI Lending CRM Application',
-        description: [
-          'Developed an AI-driven lending platform with three distinct user journeys: Anchor, Buyer, and Seller, utilizing AngularJS, Node.js, and MongoDB.',
-          'Integrated KARZA APIs for Buyer GST verification and implemented User Bank Statement processing along with Offer Generation features to enhance the lending workflow.',
-          'Built comprehensive CRM functionality to manage the entire lending lifecycle from application to approval.'
-        ],
-        technologies: ['AngularJS', 'Node.js', 'MongoDB', 'KARZA APIs', 'JavaScript']
-      }
-    ]
-  },
-
-  {
-    logo: LogoPersistentLight,
-    darkModeLogo: LogoPersistent,
-    logoAlt: 'Persistent Systems',
-    position: 'Senior Software Engineer (Cisco)',
-    startDate: new Date(2022, 5),
-    endDate: new Date(2024,12),
-    summary: [
-      'Full Stack DevOps Engineer with 2+ years of experience specializing in Vue.js, Node.js, and AWS cloud services.',
-      'Led migration of monolithic applications to serverless architecture, reducing infrastructure costs by 40%.',
-      'Implemented CI/CD pipelines using AWS CodeBuild and CodePipeline, improving deployment efficiency by 60%.'
-    ],
-    projectdata: [
-      {
-        name: 'CISCO U',
-        description: [
-          `Built Cisco's comprehensive digital learning platform using Vue.js and Tailwind CSS, serving thousands of learners worldwide and helping them identify the right career paths and solutions to accelerate business transformation.`,
-          `Implemented critical features including License Management and Entitlements Management for both Cisco U and Cisco U Admin platforms, ensuring seamless user access control and subscription management.`,
-          `Designed and developed a sophisticated table structure within the Cisco Admin application for managing Cisco Certification Badge rules through Credly API integration, streamlining the certification process for learners.`,
-          `Collaborated with cross-functional teams using Agile methodologies, contributing to UI/UX improvements through Figma designs and maintaining component libraries with Storybook.`
-        ],
-        technologies: ['Vue3', 'TypeScript', 'JavaScript', 'TailwindCSS', 'Storybook', 'Figma', 'Circle CI', 'Git']
-      },
-      {
-        name: `Cisco's E-Service Training (FieldX)`,
-        description: [
-          `Led the development of Cisco's E-Service Training platform (FieldX), a comprehensive resource hub serving Third-Party Maintainer Field Engineers with critical job aids, COMPASS tools, and field service reference guides.`,
-          `Architected and executed a complete migration from monolithic to serverless architecture on AWS, achieving 40% cost reduction and 60% improvement in deployment efficiency through strategic use of AWS services.`,
-          `Implemented robust authentication system using AWS Cognito with seamless OKTA integration, ensuring secure OAUTH2 compliance and streamlined user access management.`,
-          `Designed and built scalable APIs using AWS API Gateway and Lambda functions, integrated with DynamoDB for efficient data retrieval and management of training categories and procedures.`,
-          `Modernized CI/CD pipeline by migrating from Jenkins to AWS native tools (CodeBuild, CodePipeline, CodeDeploy), significantly improving deployment reliability and reducing manual intervention.`,
-          `Optimized content delivery using AWS CloudFront and S3, resulting in improved global performance and reduced latency for field engineers accessing training materials.`,
-          `Developed end-to-end Recent Offerings feature, enhancing user experience by showcasing newly added training categories and keeping field engineers updated with latest resources.`
-        ],
-        technologies: ['Vue3', 'JavaScript', 'TypeScript', 'Node.js', 'Express.js', 'AWS Lambda', 'AWS DynamoDB', 'AWS API Gateway', 'AWS CloudFront', 'AWS S3', 'AWS Cognito', 'AWS CodeBuild', 'AWS CodePipeline', 'OAUTH2', 'TailwindCSS']
-      },
-      {
-        name: `Cisco's E-Service Training Admin`,
-        description: [
-          `Build a FieldX Admin “End-to-End” Application which will perform Operations for the management of E-
-          Service Training Categories Contents and Products by Admin Users and Third Party Venders.`
-        ],
-        technologies: ['Vue3', 'JavaScript', 'TypeScript', 'Node.js', 'Express.js', 'AWS DynamoDB', 'AWS S3', 'TailwindCSS', 'Git']
-      },
-      {
-        name: `Cisco's Learning Network Space`,
-        description: [
-          `Effectively migrated Cisco's Learning Space documentation page from Cisco's DevNet Site to
-          Cisco's Learning Space Application, converting markdown files to HTML and deploying the updated
-          version in a production environment.`
-        ],
-        technologies: ['Vue3', 'JavaScript', 'HTML', 'CSS', 'Markdown', 'AWS S3', 'AWS CloudFront', 'Git']
-      },
-      {
-        name: `Cisco's E-Reader Application`,
-        description: [
-          `Engineered advanced annotation and highlighting features for Cisco's E-Reader Application, enhancing the learning experience for technical documentation and training materials.`,
-          `Implemented real-time text selection, highlighting, and note-taking capabilities with persistent storage, allowing users to create personalized study materials.`,
-          `Optimized performance for large technical documents while maintaining smooth user interactions and responsive design across different devices.`
-        ],
-        technologies: ['Vue3', 'JavaScript', 'CSS', 'Local Storage', 'PDF.js', 'TailwindCSS', 'Git']
-      }
-    ]
   },
   {
+    company: 'Biz2X',
+    logo: LogoBiz2x,
+    darkModeLogo: LogoBiz2xLight,
+    position: 'Software Engineer',
+    startDate: new Date(2024, 11),
+    endDate: new Date(2025, 11),
+    projects: [
+      {
+        name: 'SIDBI Lending Platform',
+        summary: 'AI-enabled lending workflows with separate journeys for Anchor, Buyer and Seller users.',
+        description: [
+          'Developed the three user journeys with AngularJS, Node.js and MongoDB.',
+          'Integrated KARZA GST APIs for buyer verification and fraud checks.',
+          'Implemented user bank-statement processing and automated offer generation.',
+          'Built CRM functionality to manage the lending lifecycle from application to approval.',
+          'Contributed to Amazon Q Business RAG-based buyer support workflows.',
+        ],
+        technologies: ['AngularJS', 'Node.js', 'MongoDB', 'JavaScript', 'KARZA APIs', 'Amazon Q Business'],
+      },
+    ],
+  },
+  {
+    company: 'Persistent Systems (Client: Cisco)',
     logo: LogoPersistentLight,
     darkModeLogo: LogoPersistent,
-    logoAlt: 'persistent logo',
-    position: 'Intern',
+    position: 'Senior Software Engineer',
+    positionHistory: 'Intern (Jan 2022) → Software Engineer (Jun 2022) → Senior Software Engineer (Jul 2024)',
     startDate: new Date(2022, 0),
-    endDate: new Date(2022, 5),
-    summary: [
-      'Started as an intern focusing on frontend development with Vue.js and modern CSS frameworks.',
-      'Gained hands-on experience with full-stack development using Node.js and Express.js.',
-      'Contributed to proof-of-concept projects and learned industry best practices.'
-    ],
-    projectdata: [
+    endDate: new Date(2024, 11),
+    projects: [
       {
-        name: 'Cisco POC Projects',
+        name: 'Cisco E-Service Training (FieldX)',
+        summary: 'Cloud-based learning services, job aids, COMPASS tools and field reference guides for third-party field engineers.',
         description: [
-          'Developed proof-of-concept applications using Vue.js, demonstrating modern frontend development capabilities and responsive design principles.',
-          'Built RESTful APIs with Node.js and Express.js, gaining experience in backend development and database integration.',
-          'Collaborated with senior developers to understand enterprise-level software development practices and coding standards.'
+          'Migrated monolithic components to AWS serverless.',
+          'Moved EFS content to S3 with DataSync and RDS data to DynamoDB with DMS.',
+          'Migrated Jenkins pipelines to CodePipeline, CodeBuild and CodeDeploy, reducing deployment time by about 50%.',
+          'Built REST APIs with Node.js, Express.js, API Gateway, Lambda and DynamoDB, including Recent Offerings and batch updates.',
+          'Integrated Cognito with Cisco Okta for OAuth 2.0 authentication.',
+          'Served learning assets globally through S3 and CloudFront.',
         ],
-        technologies: ['Vue.js', 'JavaScript', 'Node.js', 'Express.js', 'TailwindCSS', 'HTML', 'CSS', 'Git']
-      }
-    ]
+        technologies: ['Vue 3', 'TypeScript', 'Node.js', 'Express.js', 'Lambda', 'DynamoDB', 'API Gateway', 'Cognito', 'S3', 'CloudFront', 'CodePipeline'],
+      },
+      {
+        name: 'Cisco U',
+        summary: 'Personalized digital learning with progress tracking, community features and certification administration.',
+        description: [
+          'Implemented certification badge rule management with the Credly API.',
+          'Built Manage Licenses and Manage Entitlements features for learners and admins.',
+          'Developed learner and admin interfaces with Vue 3, TypeScript and Tailwind CSS.',
+          'Maintained components in Storybook, worked from Figma designs and shipped through CircleCI in an Agile team.',
+        ],
+        technologies: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Storybook', 'Figma', 'CircleCI', 'Credly API'],
+      },
+      {
+        name: 'E-Service Training Admin',
+        summary: 'End-to-end admin application for FieldX.',
+        description: [
+          'Built tools to manage training categories, content and products.',
+          'Added third-party vendor roles with Cognito authorization.',
+          'Set up delivery with AWS CI/CD.',
+        ],
+        technologies: ['Vue 3', 'Node.js', 'Express.js', 'DynamoDB', 'S3', 'Cognito'],
+      },
+      {
+        name: 'Cisco Learning Network Space',
+        summary: 'Authentication, API security and documentation migration.',
+        description: [
+          'Migrated authentication to Okta/Cognito and secured APIs with Cognito authorizers.',
+          'Exposed EKS services via API Gateway and ALB (99.9% uptime).',
+          'Converted Cisco DevNet Markdown documentation to HTML for automated deployment.',
+        ],
+        technologies: ['Vue 3', 'Okta', 'Cognito', 'EKS', 'API Gateway', 'ALB', 'Markdown'],
+      },
+      {
+        name: 'Cisco E-Reader',
+        summary: 'Reading experience for technical documentation and training material.',
+        description: [
+          'Delivered highlight and annotation tools that improved content interaction by about 25%.',
+          'Implemented text selection and note-taking with persistent storage.',
+        ],
+        technologies: ['Vue 3', 'JavaScript', 'CSS'],
+      },
+    ],
   },
 ];
 
 export const PROJECTS: ProjectDetails[] = [
   {
-    name: 'Cisco U',
+    name: 'InfraAI',
+    kind: 'Personal product',
     description:
-      `Cisco's digital learning experience which can guide learners to the right role or solution, helping them grow their skills, to accelerate their business transformation.`,
-    url: 'https://u.cisco.com',
-    previewImage: U,
-    technologies: [
-      'Vue3', 'Typescript', 'TailwindCSS', 'Storybook', 'Figma', 'JavaScript', 'Circle CI'
-    ],
-  },
-  {
-    name: 'Cisco E-Service Training',
-    description:
-      'The E-Service Training site and resources support Cisco’s Third Party Maintainer Field Engineers. Quickly access Job Aid support tools like COMPASS, Mobility related Instructions, and Field Service Reference guides.',
-    url: 'https://est.cisco.com',
-    previewImage: EST,
-    technologies: [
-      'Vue3', 'PrimeVue Components', 'NodeJs', 'ExpressJs', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'AWS CloudFront', 'AWS EFS', 'AWS RDS', "AWS DataSync", "AWS VPC",
-      'AWS S3', 'AWS Cognito', 'AWS Lambda', 'OAUTH2', 'AWS DynamoDB', 'AWS API Gateway', 'AWS CodeBuild', 'AWS CodePipeline'
-    ],
-  },
-  {
-    name: 'DevOps Blog',
-    description:
-      'Technical blog sharing insights about DevOps, AWS cloud services, Vue.js development, and Infrastructure as Code. Features articles on serverless architecture, CI/CD best practices, and cloud migration strategies.',
-    url: 'https://blog.omahir.com',
-    previewImage: LogoBlog,
-    technologies: [
-      'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Markdown', 'Vercel', 'Git'
-    ],
+      'Generates Terraform from a prompt or an image, using MCP and reusable AWS templates for EC2, VPC, S3 and IAM.',
+    url: 'https://infraai.omahir.com',
+    technologies: ['MCP', 'OpenAI API', 'Terraform', 'Vue 3', 'AWS Lambda', 'API Gateway', 'DynamoDB'],
   },
   {
     name: 'Dreamora - AI Dream Interpretation',
+    kind: 'Personal product',
     description:
-      'An AI-powered dream interpretation application that analyzes your dreams, tells their story, and symbolizes them in a sweet and meaningful way. Discover the hidden messages in your subconscious mind.',
+      'An AI-driven dream interpretation and journaling app that helps you explore the meaning behind your dreams.',
     url: 'https://dreamora.cloud',
     previewImage: LogoDreamora,
-    technologies: [
-      'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'AWS Bedrock', 'OpenAI API', 'AWS', 'Git'
-    ],
-  }
+    technologies: ['Vue 3', 'Tailwind CSS', 'AWS Lambda', 'DynamoDB', 'Cognito', 'OpenAI API'],
+  },
+  {
+    name: 'Cloud & AI Blog',
+    kind: 'Technical writing',
+    description:
+      'Articles on Terraform modules, RAG with Amazon Q, OAuth 2.0, serverless and AI.',
+    url: 'https://blog.omahir.com',
+    previewImage: LogoBlog,
+    technologies: ['AWS S3', 'CloudFront', 'GitHub Actions'],
+  },
+  {
+    name: 'Cisco U',
+    kind: 'Professional work',
+    description:
+      'Personalized digital learning with progress tracking, community features and certification administration. Built as part of my work at Persistent Systems.',
+    url: 'https://u.cisco.com',
+    previewImage: U,
+    technologies: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Storybook', 'Figma', 'CircleCI'],
+  },
+  {
+    name: 'Cisco E-Service Training',
+    kind: 'Professional work',
+    description:
+      'Learning services and job-aid tools for Cisco’s third-party field engineers. Built as part of my work at Persistent Systems.',
+    url: 'https://est.cisco.com',
+    previewImage: EST,
+    technologies: ['Vue 3', 'Node.js', 'AWS Lambda', 'DynamoDB', 'API Gateway', 'Cognito', 'CloudFront'],
+  },
+  {
+    name: 'This Portfolio',
+    kind: 'Personal site',
+    description: 'Responsive portfolio built with Next.js, hosted on S3 and CloudFront with automated deployments.',
+    url: 'https://github.com/omahir3010/om-portfolio',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'S3', 'CloudFront', 'GitHub Actions'],
+  },
 ];
 
 export const CERTIFICATIONS = [
-  {
-    name: 'HashiCorp Certified: Terraform Associate',
-    issuer: 'HashiCorp',
-    date: '2024',
-    credentialId: 'Valid until 2026',
-    description: 'Infrastructure as Code and Terraform expertise',
-  },
-  {
-    name: 'AWS Certified Solutions Architect - Associate',
-    issuer: 'Amazon Web Services',
-    date: '2024',
-    credentialId: 'Valid until 2027',
-    description: 'Cloud architecture and AWS services expertise',
-  },
-  {
-    name: 'AWS Certified AI Practitioner',
-    issuer: 'Amazon Web Services',
-    date: '2024',
-    credentialId: 'Valid until 2027',
-    description: 'AI and machine learning services on AWS',
-  },
-  {
-    name: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    date: '2023',
-    credentialId: 'Valid until 2026',
-    description: 'Foundational AWS cloud knowledge',
-  },
-  {
-    name: 'AZ-900: Microsoft Azure Fundamentals',
-    issuer: 'Microsoft',
-    date: '2023',
-    credentialId: 'Valid until 2026',
-    description: 'Azure cloud fundamentals and services',
-  },
+  { name: 'AWS Certified Machine Learning Engineer - Associate', issuer: 'Amazon Web Services', date: 'Jan 2026', description: 'Building, deploying and operating ML workloads on AWS' },
+  { name: 'AWS Certified AI Practitioner', issuer: 'Amazon Web Services', date: 'Jan 2025', description: 'AI, machine learning and generative AI on AWS' },
+  { name: 'HashiCorp Certified: Terraform Associate', issuer: 'HashiCorp', date: 'May 2024', description: 'Infrastructure as Code with Terraform' },
+  { name: 'AWS Certified Solutions Architect - Associate', issuer: 'Amazon Web Services', date: 'Jan 2024', description: 'Designing resilient, cost-effective AWS architectures' },
+  { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', date: 'Sep 2023', description: 'Foundational AWS cloud knowledge' },
+  { name: 'Microsoft Certified: Azure Fundamentals', issuer: 'Microsoft', date: 'Jun 2022', description: 'Azure cloud fundamentals and services' },
 ];
 
-export const TESTIMONIALS: TestimonialDetails[] = [
-
-
+export const TRAINING = [
+  'AWS Fundamentals: Building Serverless Applications (Aug 2023)',
+  'The Complete JavaScript Course (Apr 2022)',
 ];
+
+export const AWARDS = [
+  { title: 'Top Talent FY24', detail: 'Persistent Systems', date: 'Apr 2024' },
+  { title: 'Best Use of Azure OpenAI API', detail: 'Semicolons Global Hackathon, among 250+ teams', date: 'Feb 2024' },
+  { title: 'High Five Individual Award', detail: 'For delivery commitment', date: 'May 2023' },
+  { title: 'AWS Community Day', detail: 'Participant, Ahmedabad', date: 'Jan 2024' },
+];
+
+export const EDUCATION = {
+  degree: 'Bachelor of Engineering, Computer Science and Engineering',
+  school: 'Savitribai Phule Pune University',
+  detail: 'Jun 2018 - Apr 2022 · CGPA 8.76',
+};
+
+export const TESTIMONIALS: TestimonialDetails[] = [];

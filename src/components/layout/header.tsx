@@ -32,7 +32,7 @@ const Header = () => {
 
   // close sidebar if open in screen size < 768px
   useEffect(() => {
-    if (size?.width && size?.width > 767 && isOpen) {
+    if (size?.width && size?.width > 1023 && isOpen) {
       setIsOpen(false);
     }
   }, [size, isOpen]);
@@ -40,15 +40,15 @@ const Header = () => {
   return (
     <header
       className={mergeClasses(
-        'sticky top-0 z-30 w-full border-b border-transparent bg-gray max-md:border-gray-100',
-        scrolled ? 'bg-gray/50 backdrop-blur-xl md:border-gray-100' : ''
+        'sticky top-0 z-30 w-full border-b border-transparent bg-gray max-lg:border-gray-100',
+        scrolled ? 'bg-gray/70 backdrop-blur-xl lg:border-gray-100' : ''
       )}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between p-4 md:px-8">
         <Link href="/" noCustomization>
           <Logo />
         </Link>
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           <ul className="flex list-none items-center gap-6">
             {NAV_LINKS.map((link, index) => (
               <li key={index}>
@@ -64,7 +64,7 @@ const Header = () => {
         </div>
 
         <Drawer open={isOpen} onOpenChange={setIsOpen}>
-          <DrawerTrigger asChild className="flex md:hidden">
+          <DrawerTrigger asChild className="flex lg:hidden">
             <IconButton>
               <Menu />
             </IconButton>

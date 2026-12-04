@@ -1,34 +1,39 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Image, { ImageProps, StaticImageData } from 'next/image';
-import { useTheme } from 'next-themes';
+
+import { mergeClasses } from '@/lib/utils';
 
 type ImageWrapperProps = ImageProps & {
   srcForDarkMode?: string | StaticImageData;
 };
 
+// The theme is applied with CSS so the correct image shows on the first paint.
 const ImageWrapper = ({
   srcForDarkMode,
   src,
   alt,
+  className,
   ...props
 }: ImageWrapperProps) => {
-  // Ref :: https://github.com/pacocoursey/next-themes#avoid-hydration-mismatch
-  const [mounted, setMounted] = useState(false);
-  const { theme } = useTheme();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
+  if (!srcForDarkMode) {
+    return <Image src={src} alt={alt} className={className} {...props} />;
   }
 
-  const finalSrc = theme === 'dark' ? srcForDarkMode || src : src;
-
-  return <Image src={finalSrc!} alt={alt} {...props} />;
+  return (
+    <>
+      <Image
+        src={src}
+        alt={alt}
+        className={mergeClasses(className, 'dark:hidden')}
+        {...props}
+      />
+      <Image
+        src={srcForDarkMode}
+        alt={alt}
+        className={mergeClasses(className, 'hidden dark:block')}
+        {...props}
+      />
+    </>
+  );
 };
 
 export default ImageWrapper;

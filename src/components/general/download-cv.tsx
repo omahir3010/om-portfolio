@@ -1,10 +1,11 @@
 'use client';
 
 import Button from '@/components/general/button';
+import { PROFILE } from '@/lib/data';
 
 const DownloadCV = () => {
   return (
-    <Button onClick={() => window?.open('/Om_Ahir_Cloud_Engineer_3.6.pdf', '_blank')}>
+    <Button onClick={() => window?.open(PROFILE.resume, '_blank')}>
       Download CV
     </Button>
   );

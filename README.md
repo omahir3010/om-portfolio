@@ -2,7 +2,7 @@
   omahir.dev
 </h1>
 <p align="center">
-  Portfolio website of Om Ahir - Full Stack DevOps Engineer. Built with <a href="https://nextjs.org" target="_blank">Next.js</a>, <a href="https://tailwindcss.com" target="_blank">Tailwind CSS</a>, <a href="https://www.radix-ui.com" target="_blank">Radix UI</a> and deployed on <a href="https://vercel.com/" target="_blank">Vercel</a>.⚡
+  Portfolio website of Om Ahir - Cloud & AI Engineer. Built with <a href="https://nextjs.org" target="_blank">Next.js</a>, <a href="https://tailwindcss.com" target="_blank">Tailwind CSS</a>, <a href="https://www.radix-ui.com" target="_blank">Radix UI</a> and deployed on AWS S3 and CloudFront.⚡
 </p>
 
 ![preview](thumbnail.png)
@@ -27,21 +27,22 @@ $ npm run dev
 
 ## About Om Ahir
 
-Full Stack DevOps Engineer with 2+ years of experience specializing in:
-- **Frontend**: Vue.js, JavaScript, TypeScript, Tailwind CSS
-- **Backend**: Node.js, Express.js, RESTful APIs
-- **Cloud**: AWS (Lambda, DynamoDB, CloudFront, API Gateway, CodeBuild, CodePipeline)
-- **DevOps**: Terraform, CI/CD, Infrastructure as Code
-- **Databases**: MongoDB, DynamoDB
+Cloud & AI Engineer, currently Software Engineer III at Allvue Systems, Pune.
+- **AI & ML**: Amazon Bedrock, SageMaker, Textract, RAG, AI agents, MLOps
+- **Cloud**: AWS serverless (Lambda, Step Functions, EventBridge, API Gateway, DynamoDB)
+- **DevOps**: Terraform, Docker, Kubernetes, Azure DevOps, GitHub Actions
+- **Development**: Python, Node.js, TypeScript, Vue 3
 
 ## Certifications
-- HashiCorp Certified: Terraform Associate
-- AWS Certified Cloud Practitioner
+- AWS Certified Machine Learning Engineer - Associate
 - AWS Certified Solutions Architect - Associate
-- AZ-900: Microsoft Azure Fundamentals
+- AWS Certified AI Practitioner
+- AWS Certified Cloud Practitioner
+- HashiCorp Certified: Terraform Associate
+- Microsoft Certified: Azure Fundamentals
 
 ## Blog
-Visit [blog.omahir.com](https://blog.omahir.com) for technical articles on DevOps, AWS, and Vue.js.
+Visit [blog.omahir.com](https://blog.omahir.com) for articles on cloud and AI.
 
 ## License
 

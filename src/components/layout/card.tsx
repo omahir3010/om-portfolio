@@ -6,7 +6,7 @@ const Card = ({ className, children, ...props }: CardProps) => {
   return (
     <div
       className={mergeClasses(
-        'rounded-xl bg-gray shadow-md dark:bg-gray-100 dark:shadow-2xl',
+        'rounded-2xl border border-gray-200/70 bg-gray shadow-sm transition duration-300 hover:border-indigo-500/50 hover:shadow-lg dark:bg-gray-50',
         className
       )}
       {...props}

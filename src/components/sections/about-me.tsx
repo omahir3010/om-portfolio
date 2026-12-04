@@ -1,67 +1,57 @@
 import Image from 'next/image';
 
 import OmCoverPicture from '/public/images/logos/om-back-pic.jpg';
-import Tag from '@/components/data-display/tag';
 import Container from '@/components/layout/container';
+import SectionHeading from '@/components/layout/section-heading';
 import Typography from '@/components/general/typography';
-import Link from '@/components/navigation/link';
-import { EXTERNAL_LINKS } from '@/lib/data';
+import Card from '@/components/layout/card';
+import { HIGHLIGHTS, PROFILE } from '@/lib/data';
 
 const AboutMeSection = () => {
   return (
-    <Container className="bg-gray-50" id="about">
-      <div className="self-center">
-        <Tag label="About me" />
-      </div>
+    <Container className="bg-gray-50 dark:bg-gray" id="about">
+      <SectionHeading label="About me" title="Curious about me? Here you have it" />
 
-      <div className="flex w-full flex-col justify-between gap-12 md:flex-row">
-        {/* Image */}
-        <div className="flex justify-center md:order-first md:justify-end">
-          <div className="relative h-[380px] w-[320px] md:h-[460px] md:w-[380px] lg:h-[520px] lg:w-[440px]">
-            <Image
-              src={OmCoverPicture}
-              unoptimized={true}
-              alt="Fullpose of Om"
-              className="absolute z-10 h-[360px] w-[280px] border-8 border-gray-50 max-md:left-5 md:right-0 md:top-0 md:h-[420px] md:w-[340px] lg:h-[480px] lg:w-[400px]"
-              style={{ objectFit: 'cover' }}
-            ></Image>
-            <div className="absolute h-[360px] w-[320px] border-8 border-transparent bg-gray-200 max-md:top-5 md:bottom-0 md:left-0 md:h-[420px] md:w-[340px] lg:h-[480px] lg:w-[400px]"></div>
-          </div>
-        </div>
+      <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-start">
+        <Image
+          src={OmCoverPicture}
+          unoptimized
+          alt="Om standing outdoors"
+          className="h-[420px] w-full max-w-sm rounded-3xl object-cover shadow-xl lg:h-[520px]"
+        />
 
-        {/* Content */}
-        <div className="flex max-w-xl flex-col gap-6">
-          <Typography variant="h3">
-            Curious about me? Here you have it:
+        <div className="flex flex-1 flex-col gap-5">
+          <Typography variant="body1">
+            I&apos;m a {PROFILE.role} from Pune with {PROFILE.experience} of
+            experience. Today I&apos;m a {PROFILE.currentTitle} at{' '}
+            {PROFILE.currentCompany}, working on DIAL / DocIQ: a platform that
+            ingests, classifies and extracts data from financial documents using
+            machine learning, vector search and LLMs, with people reviewing the
+            uncertain cases.
           </Typography>
-          <Typography>
-            I&apos;m a AI Cloud Full-Stack Engineer with 3.6+ years of experience building intelligent, cloud-native systems. My passion lies in creating autonomous agent architectures and leveraging AI to solve complex business problems through innovative cloud solutions.
+          <Typography variant="body1">
+            Before that I built AI-enabled lending workflows at Biz2X. I started
+            at Persistent Systems as an intern and grew into a Senior Software
+            Engineer, working on Cisco U, Cisco&apos;s E-Service Training
+            platform and more, including their move to AWS serverless.
           </Typography>
-          <Typography>
-          At Cisco and Biz2X, I&apos;ve pioneered the implementation of AI-powered services on AWS, developing intelligent systems that process and analyze data at scale. I specialize in designing serverless architectures that integrate machine learning models, creating responsive systems that adapt to user needs while maintaining enterprise-grade security and compliance.
+          <Typography variant="body1">
+            I like systems that are reliable, cost-aware and simple to operate.
+            Outside work I build products such as InfraAI and Dreamora, write
+            about cloud and AI on my blog, and keep learning: my latest
+            certification is AWS Machine Learning Engineer - Associate.
           </Typography>
-          <Typography>
-          My recent work focuses on autonomous cloud agents that can self-heal infrastructure, optimize resource allocation, and provide predictive analytics. I&apos;m particularly excited about the intersection of Large Language Models with cloud infrastructure, where I&apos;ve developed systems that use natural language processing to simplify cloud operations and enhance developer productivity.
-          </Typography>
-          <Typography>Here are my professional certifications that validate my expertise:</Typography>
-          <div className="flex flex-col gap-2 md:flex-row md:gap-6">
-            <ul className="flex list-inside list-disc flex-col gap-2">
-            <Typography component="li" className='font-semibold'>
-              HashiCorp Certified: Terraform Associate
-              </Typography>
-              <Typography component="li" className='font-semibold'>AWS Certified Cloud Practitioner Certified
-              </Typography>
-              <Typography component="li" className='font-semibold'>
-              AWS Certified AI Practitioner Certified
-              </Typography>
-              <Typography component="li" className='font-semibold'>
-              AWS Certified Solutions Architect - Associate Certified
-              </Typography>
-             
-              <Typography component="li" className='font-semibold'>
-              AZ-900: Microsoft Azure Certified
-              </Typography>
-            </ul>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {HIGHLIGHTS.map((item) => (
+              <Card key={item.title} className="flex flex-col gap-2 p-5">
+                <item.icon className="h-6 w-6 text-indigo-500" />
+                <Typography component="h3" className="font-semibold text-gray-900">
+                  {item.title}
+                </Typography>
+                <Typography variant="body3">{item.text}</Typography>
+              </Card>
+            ))}
           </div>
         </div>
       </div>

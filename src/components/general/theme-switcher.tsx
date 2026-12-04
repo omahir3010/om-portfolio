@@ -8,28 +8,22 @@ import IconButton from '@/components/general/icon-button';
 
 const ThemeSwitcher = () => {
   const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
-
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
+  // resolvedTheme is the theme actually on screen, even when following the system.
+  const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // until the UI is mounted, display a dummy icon
-  if (!mounted) {
-    return (
-      <IconButton>
-        <Sun />
-      </IconButton>
-    );
-  }
+  const isDark = mounted && resolvedTheme === 'dark';
 
   return (
-    <IconButton onClick={toggleTheme}>
-      {theme === 'dark' ? <Sun /> : <MoonStar />}
+    <IconButton
+      type="button"
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+    >
+      {isDark ? <Sun /> : <MoonStar />}
     </IconButton>
   );
 };

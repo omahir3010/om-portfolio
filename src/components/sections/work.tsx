@@ -1,28 +1,22 @@
 import { PROJECTS } from '@/lib/data';
 import ProjectDetails from '@/components/data-display/project-details';
-import Tag from '@/components/data-display/tag';
-import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
+import SectionHeading from '@/components/layout/section-heading';
 
 const WorkSection = () => {
   return (
     <Container id="work">
-      <div className="flex flex-col items-center gap-4">
-        <div className="self-center">
-          <Tag label="Work" />
-        </div>
-        <Typography variant="subtitle" className="max-w-xl text-center">
-          Some of the noteworthy projects We have worked on:
-        </Typography>
-      </div>
+      <SectionHeading
+        label="Projects"
+        title="Things I have built"
+        description="My own products and writing, plus public platforms I worked on."
+      />
 
-      {PROJECTS?.map((project, index) => (
-        <ProjectDetails
-          key={index}
-          {...project}
-          layoutType={index % 2 === 0 ? 'default' : 'reverse'}
-        />
-      ))}
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {PROJECTS.map((project) => (
+          <ProjectDetails key={project.name} {...project} />
+        ))}
+      </div>
     </Container>
   );
 };

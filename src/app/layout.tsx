@@ -9,9 +9,9 @@ import Footer from '@/components/layout/footer';
 
 const inter = Inter({ subsets: ['latin'] });
 
-const title = 'Om Ahir | Full Stack DevOps Engineer From Pune, India';
+const title = 'Om Ahir | Cloud & AI Engineer in Pune, India';
 const description =
-  'Full Stack DevOps Engineer with 2+ years of experience specializing in Vue.js, Node.js, AWS, and Terraform. Expert in cloud-native applications and infrastructure automation.';
+  'Cloud & AI Engineer and Software Engineer III at Allvue Systems with 4.5+ years of experience in AWS, Amazon Bedrock, SageMaker, RAG, Terraform, Python and Node.js.';
 const url = 'https://omahir.com';
 
 export const metadata: Metadata = {
@@ -19,14 +19,16 @@ export const metadata: Metadata = {
   title,
   description,
   keywords: [
-    'Full Stack DevOps Engineer',
-    'Vue.js Developer',
-    'AWS Cloud Engineer',
-    'Terraform Developer',
-    'Node.js Developer',
-    'DevOps Engineer',
-    'Cloud Architecture',
-    'Serverless Applications',
+    'Cloud Engineer',
+    'AI Engineer',
+    'AWS',
+    'Amazon Bedrock',
+    'SageMaker',
+    'RAG',
+    'Terraform',
+    'Serverless',
+    'DevOps',
+    'Python',
   ],
   creator: 'Om Ahir',
   themeColor: [
@@ -41,21 +43,19 @@ export const metadata: Metadata = {
     siteName: title,
     images: [
       {
-        url: '/images/open-graph-om.png',
+        url: '/images/logos/om-pic.jpg',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title,
     description,
     creator: '@om_ahirr',
-    images: '/images/open-graph-om.png',
+    images: '/images/logos/om-pic.jpg',
   },
   icons: {
     icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
   },
 };
 
@@ -85,7 +85,7 @@ export default function RootLayout({
           </Script>
         </head>
       ) : null}
-      <body className={`${inter.className} text-gray-600 antialiased`}>
+      <body className={`${inter.className} bg-gray text-gray-600 antialiased`}>
         <Providers>
           <Header />
           <main className="flex min-h-screen w-full flex-col">{children}</main>

@@ -1,71 +1,58 @@
 import Image from 'next/image';
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
-import { ProjectDetails as ProjectDetailsType } from '@/lib/types';
-import { mergeClasses } from '@/lib/utils';
+import { ProjectDetails as ProjectDetailsProps } from '@/lib/types';
 import Typography from '@/components/general/typography';
-import Link from '@/components/navigation/link';
-import Tag from '@/components/data-display/tag';
+import Chip from '@/components/data-display/chip';
 import Card from '@/components/layout/card';
-
-type ProjectDetailsProps = ProjectDetailsType & {
-  layoutType: 'default' | 'reverse';
-};
 
 const ProjectDetails = ({
   name,
+  kind,
   description,
   technologies,
   url,
   previewImage,
-  layoutType = 'default',
 }: ProjectDetailsProps) => {
   return (
-    <Card className="mx-auto flex w-full max-w-6xl flex-col md:flex-row">
-      {/* Image */}
-      <div
-        className={mergeClasses(
-          'flex items-center justify-center border-gray-100 bg-gray-50 p-8 dark:bg-gray-200 max-md:rounded-t-xl md:w-1/2 lg:p-12',
-          layoutType === 'default'
-            ? 'md:rounded-l-xl md:border-r'
-            : 'md:order-last md:rounded-r-xl md:border-l'
-        )}
-      >
-        <Link noCustomization href={url} externalLink>
-          <Image
-          unoptimized={true}
-            src={previewImage}
-            alt={`${name} preview`}
-            className="rounded-xl shadow-lg transition-transform duration-500 md:hover:scale-105"
-            style={{ objectFit: 'cover' }}
-          />
-        </Link>
-      </div>
-
-      {/* Content */}
-      <div
-        className={mergeClasses(
-          'flex flex-col gap-6 p-8 md:w-1/2 lg:p-12',
-          layoutType === 'default' ? '' : 'md:order-first'
-        )}
-      >
-        <Typography variant="subtitle" className="font-semibold text-gray-900">
+    <Card className="group flex flex-col overflow-hidden hover:-translate-y-1">
+      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}`}>
+        <div className="aspect-[2/1] w-full overflow-hidden border-b border-gray-200">
+          {previewImage ? (
+            <Image
+              unoptimized
+              src={previewImage}
+              alt={`${name} preview`}
+              className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-600 to-cyan-500 transition duration-500 group-hover:scale-105">
+              <span className="text-3xl font-bold text-white">{name}</span>
+            </div>
+          )}
+        </div>
+      </a>
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        <span className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
+          {kind}
+        </span>
+        <Typography variant="subtitle" component="h3" className="font-semibold text-gray-900">
           {name}
         </Typography>
         <Typography>{description}</Typography>
         <div className="flex flex-wrap gap-2">
-          {technologies?.map((technology, index) => (
-            <Tag key={index} label={technology} />
+          {technologies.map((technology) => (
+            <Chip key={technology} label={technology} />
           ))}
         </div>
-        <Link
+        <a
           href={url}
-          noCustomization
-          className="self-start rounded-lg p-1.5 hover:bg-gray-50 [&_svg]:stroke-gray-500"
-          externalLink
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto flex items-center gap-1 self-start font-medium text-indigo-600 hover:underline dark:text-indigo-300"
         >
-          <ExternalLink />
-        </Link>
+          Visit <ArrowUpRight className="h-4 w-4" />
+        </a>
       </div>
     </Card>
   );

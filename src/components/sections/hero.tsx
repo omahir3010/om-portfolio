@@ -1,71 +1,94 @@
 import Image from 'next/image';
-import { MapPin } from 'lucide-react';
+import { ArrowRight, Download, MapPin } from 'lucide-react';
 
 import OmHeadShot from '/public/images/logos/om-front-pic-1.png';
 import SocialIcons from '@/components/data-display/social-icons';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
+import { FOCUS_AREAS, PROFILE } from '@/lib/data';
+
 const HeroSection = () => {
-
   return (
-    <Container id="hero">
-      <div className="flex flex-col gap-12 md:flex-row">
-        {/* Image */}
-        <div className="flex items-center justify-center md:order-last md:flex-grow md:justify-end">
-          <div className="relative h-[300px] w-[280px] md:h-[360px] md:w-[320px]">
+    <Container id="hero" className="hero-grid relative overflow-hidden">
+      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 top-40 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl" />
 
-            <Image
-              unoptimized={true}
-              src={OmHeadShot}
-              alt="Headshot of Om"
-              className="absolute z-10 h-[280px] w-[240px] border-8 border-gray max-md:left-5 md:left-0 md:top-0 md:h-[320px] md:w-[280px]"
-              style={{ objectFit: 'cover' }}
-            ></Image>
-            <div className="absolute h-[280px] w-[280px] border-8 border-transparent bg-gray-200 max-md:top-5 md:bottom-0 md:right-0 md:h-[320px] md:w-[280px]"></div>
+      <div className="relative flex flex-col items-center gap-12 lg:flex-row lg:justify-between">
+        <div className="flex max-w-2xl flex-col items-start gap-6 lg:order-first">
+          <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray px-4 py-1.5 text-sm">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            {PROFILE.currentTitle} at {PROFILE.currentCompany}
           </div>
-        </div>
 
-        {/* Content */}
-        <div className="flex max-w-3xl flex-grow flex-col justify-center gap-8 md:order-first md:items-start md:justify-center 2xl:gap-12">
-          <div className="flex flex-col gap-2">
-            <Typography variant="h1">
-              Hi, I&apos;m Om{' '}
-              <span className="inline-block animate-waving-hand">👋</span>
-            </Typography>
-            <Typography>
-              AI Cloud Full-Stack Engineer with <span className="font-semibold">3.6+ years of experience</span> building secure, scalable applications at the intersection of full-stack development and cloud infrastructure.
-              Proven expertise in <span className="font-semibold">AWS, Terraform, Serverless architecture, CI/CD automation, DevOps, AI and Development. </span> 
-              Successfully delivered cloud-native solutions across enterprise platforms at <span className="font-semibold">Cisco and Biz2X</span>.
-              Recognized for deploying AI-driven services, leading cloud migrations, and creating impactful digital learning tools.
-              Active contributor through personal cloud projects and technical blogging at <span className="font-semibold">blog.omahir.com</span>.
-            </Typography>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a href="https://blog.omahir.com" target="_blank" rel="noopener noreferrer">
-              <div className="flex items-center rounded-full bg-gray-200 px-4 py-1.5 text-sm font-medium transition-all duration-300 hover:bg-gray-300 hover:shadow-md hover:scale-105 hover:text-gray-800 active:scale-95">
-                <span>Visit My Blogs</span>
-              </div>
+          <Typography variant="h1">
+            Hi, I&apos;m Om{' '}
+            <span className="inline-block animate-waving-hand">👋</span>
+            <span className="mt-2 block bg-gradient-to-r from-indigo-500 to-cyan-500 bg-clip-text text-transparent">
+              {PROFILE.role}
+            </span>
+          </Typography>
+
+          <Typography variant="body1">
+            I build cloud-native enterprise platforms, AI-powered document
+            workflows and event-driven services on AWS, with Amazon Bedrock,
+            SageMaker, RAG, Terraform, Python and Node.js.
+          </Typography>
+
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#work"
+              className="flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-medium text-white transition hover:bg-indigo-500"
+            >
+              View my work <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.resume}
+              download
+              className="flex items-center gap-2 rounded-xl border border-gray-300 bg-gray px-5 py-3 font-medium text-gray-900 transition hover:border-indigo-500"
+            >
+              <Download className="h-4 w-4" /> Download resume
             </a>
           </div>
-      
-          <div className="flex flex-col gap-2">
-            <div className="flex gap-2">
-              <MapPin className="stroke-gray-600" />
-              <Typography>Pune, India</Typography>
-            </div>
 
-            <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center">
-                <span className="relative flex h-3 w-3">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
-                </span>
-              </div>
-              <Typography>Available</Typography>
-            </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <SocialIcons />
+            <span className="flex items-center gap-1.5 text-sm">
+              <MapPin className="h-4 w-4" /> {PROFILE.location}
+            </span>
           </div>
-          <SocialIcons />
         </div>
+
+        <div className="relative shrink-0">
+          <div className="absolute -inset-3 rotate-3 rounded-3xl bg-gradient-to-br from-indigo-500 to-cyan-500 opacity-60" />
+          <Image
+            unoptimized
+            priority
+            src={OmHeadShot}
+            alt="Headshot of Om"
+            className="relative h-[320px] w-[270px] rounded-3xl object-cover md:h-[420px] md:w-[350px]"
+          />
+        </div>
+      </div>
+
+      <div className="relative flex flex-col gap-4">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest">
+          What I have worked on
+        </p>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FOCUS_AREAS.map((area) => (
+            <li
+              key={area.title}
+              className="flex flex-col items-center gap-2 rounded-2xl border border-gray-200 bg-gray/70 p-5 text-center backdrop-blur"
+            >
+              <area.icon className="h-6 w-6 text-indigo-500" />
+              <span className="font-semibold text-gray-900">{area.title}</span>
+              <span className="text-sm">{area.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </Container>
   );

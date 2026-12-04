@@ -32,3 +32,9 @@
   --app-gray-900: 249 250 251;
   --app-gray-950: 255 255 255;
 }
+
+.hero-grid {
+  background-image: linear-gradient(rgb(var(--app-gray-200) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--app-gray-200) / 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
