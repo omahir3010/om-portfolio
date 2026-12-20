@@ -42,7 +42,13 @@ jobs:
       run: npm install
         
     - name: Build Static Website
-      run: npm run build
+      env:
+        GOOGLE_ANALYTICS_ID: ${{ secrets.GOOGLE_ANALYTICS_ID }}
+      run: |
+        if [ -z "$GOOGLE_ANALYTICS_ID" ]; then
+          echo "::warning::GOOGLE_ANALYTICS_ID secret is not set, building without analytics"
+        fi
+        npm run build
 
       
     - name: Configure AWS Credentials
