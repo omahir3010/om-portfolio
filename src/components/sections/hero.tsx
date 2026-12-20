@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowRight, Download, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, MapPin } from 'lucide-react';
 
 import OmHeadShot from '/public/images/logos/om-front-pic-1.png';
 import SocialIcons from '@/components/data-display/social-icons';
@@ -50,6 +50,14 @@ const HeroSection = () => {
               className="flex items-center gap-2 rounded-xl border border-gray-300 bg-gray px-5 py-3 font-medium text-gray-900 transition hover:border-indigo-500"
             >
               <Download className="h-4 w-4" /> Download resume
+            </a>
+            <a
+              href="https://blog.omahir.com"
+              target="_blank"
+              rel="noopener"
+              className="flex items-center gap-2 rounded-xl border border-gray-300 bg-gray px-5 py-3 font-medium text-gray-900 transition hover:border-indigo-500"
+            >
+              Read my blog <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
 

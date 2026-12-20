@@ -52,8 +52,10 @@ export const NAV_LINKS = [
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#work' },
+  { label: 'Sessions', href: '#sessions' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Blog ↗', href: 'https://blog.omahir.com', external: true },
 ];
 
 export const SOCIAL_LINKS = [
@@ -345,3 +347,61 @@ export const EDUCATION = {
 };
 
 export const TESTIMONIALS: TestimonialDetails[] = [];
+
+// Talks and workshops. Edit titles and captions here, for example to add college names and dates.
+export const SESSIONS = [
+  {
+    image: '/images/sessions/classroom-talk.webp',
+    title: 'A full classroom',
+    caption: 'Introducing cloud and AI to engineering students',
+    focus: 'object-right',
+  },
+  {
+    image: '/images/sessions/whiteboard-explain.webp',
+    title: 'On the board',
+    caption: 'Walking through how a system fits together',
+    focus: '',
+  },
+  {
+    image: '/images/sessions/slides-walkthrough.webp',
+    title: 'Fundamentals first',
+    caption: 'Explaining what a computer needs to do its work',
+    focus: '',
+  },
+  {
+    image: '/images/sessions/architecture-diagram.webp',
+    title: 'Drawing the architecture',
+    caption: 'From slides to a live diagram',
+    focus: '',
+  },
+  {
+    image: '/images/sessions/podium-address.webp',
+    title: 'Opening address',
+    caption: 'Speaking at a college event',
+    focus: 'object-[70%_50%]',
+  },
+  {
+    image: '/images/sessions/felicitation-stage.webp',
+    title: 'Welcome on stage',
+    caption: 'Being felicitated before a session',
+    focus: '',
+  },
+  {
+    image: '/images/sessions/memento.webp',
+    title: 'A memento',
+    caption: 'Received after presenting Infra AI',
+    focus: 'object-[50%_70%]',
+  },
+  {
+    image: '/images/sessions/token-of-thanks.webp',
+    title: 'Token of thanks',
+    caption: 'With students and faculty',
+    focus: 'object-[50%_40%]',
+  },
+  {
+    image: '/images/sessions/with-faculty.webp',
+    title: 'With the faculty',
+    caption: 'After a session',
+    focus: '',
+  },
+];

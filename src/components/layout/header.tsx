@@ -32,7 +32,7 @@ const Header = () => {
 
   // close sidebar if open in screen size < 768px
   useEffect(() => {
-    if (size?.width && size?.width > 1023 && isOpen) {
+    if (size?.width && size?.width > 1279 && isOpen) {
       setIsOpen(false);
     }
   }, [size, isOpen]);
@@ -48,11 +48,13 @@ const Header = () => {
         <Link href="/" noCustomization>
           <Logo />
         </Link>
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-6 xl:flex">
           <ul className="flex list-none items-center gap-6">
             {NAV_LINKS.map((link, index) => (
               <li key={index}>
-                <Link href={link.href}>{link.label}</Link>
+                <Link href={link.href} externalLink={link.external}>
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -64,7 +66,7 @@ const Header = () => {
         </div>
 
         <Drawer open={isOpen} onOpenChange={setIsOpen}>
-          <DrawerTrigger asChild className="flex lg:hidden">
+          <DrawerTrigger asChild className="flex xl:hidden">
             <IconButton>
               <Menu />
             </IconButton>
@@ -84,6 +86,7 @@ const Header = () => {
                   <li key={index}>
                     <Link
                       href={link.href}
+                      externalLink={link.external}
                       onClick={() => {
                         const timeoutId = setTimeout(() => {
                           setIsOpen(false);
