@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import OmCoverPicture from '/public/images/logos/om-back-pic.jpg';
+import OmCoverPicture from '/public/images/om-dubai.jpg';
 import Container from '@/components/layout/container';
 import SectionHeading from '@/components/layout/section-heading';
 import Typography from '@/components/general/typography';
@@ -16,7 +16,7 @@ const AboutMeSection = () => {
         <Image
           src={OmCoverPicture}
           unoptimized
-          alt="Om standing outdoors"
+          alt="Om by the waterfront in Dubai at night"
           className="h-[420px] w-full max-w-sm rounded-3xl object-cover shadow-xl lg:h-[520px]"
         />
 
